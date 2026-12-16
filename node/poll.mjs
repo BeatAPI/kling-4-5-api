@@ -23,5 +23,5 @@ while (true) {
     console.log(JSON.stringify(task, null, 2));
     break;
   }
-  await new Promise((r) => setTimeout(r, Math.max(4, Number(task.poll_after_seconds) || 6) * 1000));
+  await new Promise((r) => setTimeout(r, Math.max(4, Number(task.poll_after_seconds) || 8) * 1000));
 }

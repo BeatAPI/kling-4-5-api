@@ -1,117 +1,141 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="Kling 5.0 / Kling 5 API Starter Kit by BeatAPI" width="100%" />
+  <a href="https://beatapi.io/kling-4.5-api">
+    <img src="assets/banner.svg" alt="Kling 4.5 Preview API Starter Kit by BeatAPI" width="100%" />
+  </a>
 </p>
 
-# Kling 5.0 / Kling 5 API — Python, Node.js, TypeScript & cURL Client (by BeatAPI)
+# Kling 4.5 Preview API — Python, Node.js, TypeScript & cURL Client (by BeatAPI)
 
-[![CI](https://github.com/BeatAPI/kling-5-api/actions/workflows/ci.yml/badge.svg)](https://github.com/BeatAPI/kling-5-api/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/BeatAPI/kling-5-api?style=flat-square&color=1258ff)](https://github.com/BeatAPI/kling-5-api/releases)
-[![Powered by BeatAPI](https://img.shields.io/badge/Powered%20by-BeatAPI-1258ff?style=flat-square)](https://beatapi.io/kling-v4-api)
-[![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-22c55e?style=flat-square)](https://github.com/BeatAPI/kling-5-api)
+[![CI](https://github.com/BeatAPI/kling-4-5-api/actions/workflows/ci.yml/badge.svg)](https://github.com/BeatAPI/kling-4-5-api/actions/workflows/ci.yml)
+[![Powered by BeatAPI](https://img.shields.io/badge/Powered%20by-BeatAPI-1258ff?style=flat-square)](https://beatapi.io/kling-4.5-api)
+[![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-22c55e?style=flat-square)](https://github.com/BeatAPI/kling-4-5-api)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
 
-> **Watchlist Notice:** Kuaishou has not released a public Kling 5.0 API yet. This repository does not invent Kling 5 specs: it exposes production-ready BeatAPI integrations targeting live **Kling v4** (`kling-v4`) and **Kling v4 Flash** (`kling-v4-flash`) today, with a configurable `BEATAPI_MODEL` override for immediate Day-0 upgrade.
+**[Kling 4.5 Preview API Page](https://beatapi.io/kling-4.5-api) ([中文](https://beatapi.io/zh/kling-4.5-api) · [日本語](https://beatapi.io/ja/kling-4.5-api)) · [API Reference](https://docs.beatapi.io/api-reference/video-api/kling-v4-5-preview) · [What Is Kling 4.5 Preview?](https://beatapi.io/blog/what-is-kling-4-5-preview) · [MCP Server](https://github.com/BeatAPI/kling-4-5-mcp) · [ComfyUI Nodes](https://github.com/BeatAPI/kling-4-5-comfyui) · [n8n Node](https://github.com/BeatAPI/n8n-nodes-kling-4-5)**
 
-Zero-dependency **Python 3**, **Node.js 20+**, and **cURL** starter kit plus a local USD cost estimator for calling **Kling 5.0 / Kling 5** (`kling-v4`) through BeatAPI's unified REST gateway (`POST https://api.beatapi.io/v1/videos/tasks`).
+Zero-dependency **Python 3**, **Node.js 20+**, **TypeScript**, and **cURL** starter kit plus a local USD cost estimator for calling **Kling 4.5 Preview** (`kling-v4.5-preview`) live through BeatAPI's unified REST gateway (`POST https://api.beatapi.io/v1/videos/tasks`).
 
-- **Live Model Page & Playground:** [beatapi.io/kling-v4-api](https://beatapi.io/kling-v4-api)
-- **All BeatAPI Models:** [beatapi.io/models](https://beatapi.io/models)
+- **Live Model:** `kling-v4.5-preview` — **4 to 45 second 1080p videos** with synced stereo audio (`generate_audio: true` by default), from text, a first frame, or a first + last frame pair
+- **Two-Stage 480p Draft Mode:** Preview takes first at **$0.049/sec** (`$0.392` per 8s clip) with `draft: true`, then promote only the keepers to 1080p within 7 days via `draft_task_id` at **$0.1576/sec** (`$1.2608` per 8s clip)
+- **Legacy Compatibility:** Switch `BEATAPI_MODEL` to `kling-v4` or `kling-v4-flash` on the same gateway endpoint whenever you need Kling v4 multimodal references
 - **Get a BeatAPI API Key:** [beatapi.io/dashboard/apikeys](https://beatapi.io/dashboard/apikeys)
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-  A["Python / Node.js / TypeScript / cURL App"] --> B["BeatAPI Kling 5 Starter Client"]
-  B -->|"Optional local media"| C["POST /v1/files"]
+  A["Python / Node.js / TypeScript / cURL App"] --> B["BeatAPI Kling 4.5 Client"]
+  B -->|"Optional local frames"| C["POST /v1/files"]
   C -->|"Public HTTPS URL"| B
-  B -->|"Idempotency-Key + model=kling-v4"| D["POST /v1/videos/tasks"]
-  D -->|"task_id"| E["Poll GET /v1/tasks/{id} or Webhook"]
-  E -->|"succeeded"| F["MP4 Video URL + Usage Receipt"]
-  E -->|"failed / moderated"| G["100% Automatic Refund"]
+  B -->|"model=kling-v4.5-preview + Idempotency-Key"| D["POST /v1/videos/tasks"]
+  D -->|"480p draft: true or 1080p final"| E["Poll GET /v1/tasks/{id} or callback_url"]
+  E -->|"succeeded (draft)"| F["Promote via draft_task_id → 1080p"]
+  E -->|"succeeded (1080p)"| G["MP4 Video URL + Usage Receipt"]
+  E -->|"failed / moderated"| H["100% Automatic Refund"]
 ```
 
 ## Included Files & Examples
 
-- [`python/client.py`](python/client.py) — Reusable zero-dependency Python 3 client (`create_task`, `wait_for_task`).
-- [`examples/text_to_video.py`](examples/text_to_video.py) — Text-to-video generation + polling.
-- [`examples/image_to_video.py`](examples/image_to_video.py) — Animate a first frame into video.
-- [`examples/reference_to_video.py`](examples/reference_to_video.py) — Reference-guided video generation.
-- [`node/quickstart.mjs`](node/quickstart.mjs) & [`node/poll.mjs`](node/poll.mjs) — Zero-dependency Node.js 20+ ESM scripts.
-- [`typescript/client.ts`](typescript/client.ts) — Strictly typed zero-dependency TypeScript client for Next.js, Express, and Workers.
+- [`python/client.py`](python/client.py) — Zero-dependency Python 3 client (`create_task`, `create_draft`, `finalize_draft`, `wait_for_task`, `validate_kling_45_payload`).
+- [`examples/text_to_video.py`](examples/text_to_video.py) — Direct 1080p text-to-video generation with synced stereo audio.
+- [`examples/image_to_video.py`](examples/image_to_video.py) — First-frame or first + last frame video generation (`images`).
+- [`examples/draft_to_final.py`](examples/draft_to_final.py) — Two-stage **480p Draft (`draft: true`) → 1080p Final (`draft_task_id`)** workflow.
+- [`examples/reference_to_video.py`](examples/reference_to_video.py) — Legacy `kling-v4` multimodal reference example.
+- [`node/quickstart.mjs`](node/quickstart.mjs) & [`node/poll.mjs`](node/poll.mjs) — Zero-dependency Node.js 20+ ESM scripts (supports `BEATAPI_DRAFT=true`).
+- [`typescript/client.ts`](typescript/client.ts) — Strictly typed zero-dependency TypeScript client (`BeatApiKling45Client`) for Next.js, Express, Bun, Deno, and Workers.
 - [`examples/webhook_handler.mjs`](examples/webhook_handler.mjs) — Production webhook receiver for `callback_url` async delivery.
-- [`curl/examples.sh`](curl/examples.sh) — Direct REST cURL commands with `Idempotency-Key`.
-- [`scripts/estimate-cost.mjs`](scripts/estimate-cost.mjs) — Offline USD cost estimator (no API key needed).
-
-## Why Use BeatAPI for Kling 5?
-
-| Capability | BeatAPI (`kling-v4`) | Typical Third-Party Wrappers |
-| --- | --- | --- |
-| **Verified Pay-As-You-Go Rates** | 720p (kling-v4): **$0.15**/s · 1080p (kling-v4): **$0.23**/s · 720p (kling-v4-flash): **$0.0799**/s | Often marked up or bundled into expiring credits |
-| **Pricing Benchmark** | Includes native audio with pay-as-you-go per-second billing and automatic refunds on failed jobs | Opaque credit multipliers |
-| **Failed / Moderated Jobs** | **100% automatic refund** to balance | Frequently non-refundable |
-| **Idempotency & Retries** | Native `Idempotency-Key` header prevents duplicate charges | Rare or manual |
-| **Unified Multi-Model Gateway** | One Bearer key unlocks video, image, audio, and LLM routes on `api.beatapi.io` | Separate keys & schemas per vendor |
-| **Zero-Code Day-0 Upgrade** | Override `BEATAPI_MODEL` when next-gen model ID ships | Hardcoded routes require rewrites |
+- [`curl/examples.sh`](curl/examples.sh) — Direct REST cURL commands for 1080p, 480p Draft, `draft_task_id` finalization, and polling.
+- [`scripts/estimate-cost.mjs`](scripts/estimate-cost.mjs) — Offline USD cost estimator verified against `GET /v1/pricing`.
 
 ## Verified Live BeatAPI Pricing
 
-| Tier | BeatAPI Rate | Notes |
-| --- | --- | --- |
-| `720p (kling-v4)` | **$0.15** / second | $1.20 per 8s clip (native audio included) |
-| `1080p (kling-v4)` | **$0.23** / second | $1.84 per 8s clip (native audio included) |
-| `720p (kling-v4-flash)` | **$0.0799** / second | $0.6392 per 8s clip (fast tier) |
+Billed per output second. Synced stereo audio (`generate_audio`), aspect ratio, and frame inputs do not change the rate. Failed or moderated tasks are **100% automatically refunded**. See [beatapi.io/pricing](https://beatapi.io/pricing).
+
+| Model / Spec | Resolution | Per Second | 8s Clip | Notes |
+| --- | --- | ---: | ---: | --- |
+| `kling-v4.5-preview` (`kling-v4.5-preview-480p`) | `480p` (`draft: true`) | **$0.049** / s | **$0.392** | Fast Draft Mode; promote to 1080p within 7 days via `draft_task_id` |
+| `kling-v4.5-preview` (`kling-v4.5-preview-1080p`) | `1080p` | **$0.1576** / s | **$1.2608** | 4–45s final render with synced stereo audio |
+| `kling-v4-flash` (legacy) | `720p` | **$0.0799** / s | **$0.6392** | Legacy fast v4 tier |
+| `kling-v4` (legacy) | `720p` / `1080p` | **$0.15** / **$0.23** / s | **$1.20** / **$1.84** | Legacy v4 with multimodal reference inputs |
+
+> Note: A draft and the 1080p final promoted from it are two separate tasks, each billed at its own resolution rate.
 
 ## Quick Start
 
 ```bash
-git clone https://github.com/BeatAPI/kling-5-api.git
-cd kling-5-api
+git clone https://github.com/BeatAPI/kling-4-5-api.git
+cd kling-4-5-api
 cp .env.example .env
 export BEATAPI_API_KEY=sk-your-beatapi-key
 
 # 1. Estimate exact USD cost locally (zero API key needed)
-node scripts/estimate-cost.mjs 10
+node scripts/estimate-cost.mjs 8
 
-# 2. Run zero-dependency Node.js 20+ example
+# 2. Run zero-dependency Node.js 20+ example (add BEATAPI_DRAFT=true for 480p draft)
 node node/quickstart.mjs
 
 # 3. Or run zero-dependency Python 3 examples
 python3 examples/text_to_video.py
+python3 examples/draft_to_final.py
 ```
 
 ## Inline Examples
 
-### Python 3 (Zero External Packages)
+### Python 3 — 480p Draft to 1080p Final (Zero Dependencies)
 
 ```python
-from python.client import create_task, wait_for_task
+from python.client import create_draft, finalize_draft, wait_for_task
 
-task = create_task({
-    "model": "kling-v4",
-    "prompt": "Golden-hour drone shot sweeping over emerald coastal cliffs, natural ocean waves.",
-    "duration": 5,
-    "resolution": "720p",
-    "aspect_ratio": "16:9",
-})
-result = wait_for_task(task["id"])
-print(result["output"]["url"])
+# 1. Preview at 480p ($0.049/sec)
+draft = create_draft(
+    prompt="Waves crash against a basalt cliff at dusk, white spray in warm golden light, the camera slowly pushes in.",
+    duration=8,
+    aspect_ratio="16:9",
+    generate_audio=True,
+)
+draft_done = wait_for_task(draft["id"])
+print("Draft 480p:", draft_done["output"]["url"])
+
+# 2. Render keeper at 1080p within 7 days ($0.1576/sec)
+final_task = finalize_draft(draft_done["id"])
+final_done = wait_for_task(final_task["id"])
+print("Final 1080p:", final_done["output"]["url"])
+```
+
+### TypeScript (`BeatApiKling45Client`)
+
+```ts
+import { BeatApiKling45Client } from './typescript/client';
+
+const client = new BeatApiKling45Client(); // reads BEATAPI_API_KEY
+
+const task = await client.createTask({
+  prompt: 'A tracking shot follows a red vintage tram through a rain-soaked city street at night.',
+  duration: 10,
+  aspect_ratio: '16:9',
+  resolution: '1080p',
+  generate_audio: true,
+});
+
+const result = await client.waitForTask(task.id);
+console.log(result.output?.url);
 ```
 
 ### cURL (Create & Poll)
 
 ```bash
-# Submit task
+# Submit 1080p task
 curl -sS -X POST "https://api.beatapi.io/v1/videos/tasks" \
   -H "Authorization: Bearer $BEATAPI_API_KEY" \
   -H "Content-Type: application/json" \
   -H "Idempotency-Key: $(uuidgen)" \
   -d '{
-    "model": "kling-v4",
-    "prompt": "Tracking shot through a sunlit bamboo grove, crisp wind audio.",
+    "model": "kling-v4.5-preview",
+    "prompt": "Waves crash against a basalt cliff at dusk, white spray in warm golden light, the camera slowly pushes in.",
     "duration": 5,
-    "resolution": "720p",
-    "aspect_ratio": "16:9"
+    "aspect_ratio": "16:9",
+    "resolution": "1080p",
+    "generate_audio": true
   }'
 
 # Poll result
@@ -119,101 +143,64 @@ curl -sS "https://api.beatapi.io/v1/tasks/TASK_ID" \
   -H "Authorization: Bearer $BEATAPI_API_KEY"
 ```
 
-## Request Parameters & Switching Models
+## Kling 4.5 Preview Request Contract
 
-| Parameter | Type | Live Values / Limits | Notes |
+Official OpenAPI reference: [docs.beatapi.io/api-reference/video-api/kling-v4-5-preview](https://docs.beatapi.io/api-reference/video-api/kling-v4-5-preview)
+
+| Parameter | Type | Allowed Values / Range | Notes |
 | --- | --- | --- | --- |
-| `model` | `string` | `kling-v4`, `kling-v4-flash`, `kling-3` | Defaults to `kling-v4`; override via `BEATAPI_MODEL`. |
-| `prompt` | `string` | 1–5,000 chars | Scene, camera motion, lighting, and sound direction. |
-| `duration` | `integer` | 3–30 seconds | Whole seconds billed only on succeeded tasks. |
-| `resolution` | `string` | `720p`, `1080p` | Controls per-second pricing tier. |
-| `aspect_ratio` | `string` | `16:9`, `9:16`, `1:1`, `21:9` | **Omit when passing `images` on Kling v4.** |
-| `images` | `string[]` | Up to 10 HTTPS URLs | First frame (and optional last frame) for image-to-video. |
-| `reference_images` / `reference_videos` / `reference_audios` | `string[]` | Up to 10 img · 5 vid · 3 aud | Cite in prompt as `@image_1, @video_1, @voice_1`. |
+| `model` | `string` (required) | `kling-v4.5-preview` | Legacy options on the same endpoint: `kling-v4`, `kling-v4-flash`. |
+| `prompt` | `string` | 1–5,000 characters | Required unless `draft_task_id` is sent; forbidden with `draft_task_id`. |
+| `duration` | `integer` | `4`–`45` (default `5`) | Whole output seconds. Forbidden with `draft_task_id`. |
+| `aspect_ratio` | `string` | `16:9`, `9:16`, `1:1`, `4:3`, `3:4`, `21:9` | Default `16:9` (no `auto`/`adaptive`). Forbidden with `draft_task_id`. |
+| `resolution` | `string` | `480p`, `1080p` (default `1080p`) | `480p` is valid **only** with `draft: true`; finals are always `1080p`. |
+| `images` | `string[]` | 1–2 public `https://` URLs | 1 image = first frame; 2 images = `[first_frame, last_frame]`. No reference inputs on 4.5 Preview. |
+| `draft` | `boolean` | `true` / `false` (default `false`) | Creates a 480p trial task. Cannot be combined with `draft_task_id`. |
+| `draft_task_id` | `string` | `^task_[0-9A-Za-z]{32}$` | Promotes a succeeded 480p draft (≤7 days old, once) to a 1080p final. Send only `model`, `draft_task_id`, and optionally `resolution: "1080p"` / `callback_url`. |
+| `generate_audio` | `boolean` | `true` / `false` (default `true`) | Synced stereo soundtrack at no extra cost. Forbidden with `draft_task_id`. |
+| `callback_url` | `string` | Public `https://` URL (≤2048 chars) | Signed webhook callback (`x-beatapi-signature`). |
 
-To switch models—including moving to a new release on Day 0 without touching code—override `BEATAPI_MODEL`:
+## Production Workflow Recipes
 
-```bash
-BEATAPI_MODEL=kling-v4-flash python3 examples/text_to_video.py
-```
+### 1. Budget-Safe Multi-Shot Iteration (480p Draft → 1080p Final)
+Iterate 3–4 camera/pacing takes at 480p (`$0.049/sec`), then promote only the winning take to 1080p (`$0.1576/sec`) via `draft_task_id`. A 4-take exploration of a 10s shot costs `4 × $0.49 + $1.576 = $3.536` instead of `4 × $1.576 = $6.304` (~44% savings).
 
-## Production Prompt & Workflow Cookbook (Kling v4 / Kling 5 Watchlist)
+### 2. Long-Form Single-Take Storytelling (Up to 45 Seconds)
+Kling 4.5 Preview extends single-task duration up to **45 seconds** with synchronized stereo audio—describe beat transitions chronologically in `prompt` (up to 5,000 chars) with lighting, camera moves, and ambient/foley sound cues.
 
-Live `kling-v4` stands out for **physical motion realism**, **up to 10 keyframe references**, and **bundled native audio**:
-
-### Recipe 1: Multi-Keyframe Storyboard Continuity
-- Supply sequential keyframe URLs via `images` (up to 10) and describe the camera arc between beats:
-  > *"Smooth crane movement transitioning from the wide harbor establishing keyframe into a tight portrait of the captain stepping onto the wet deck, authentic gull cries and harbor bell."*
-- **Critical Contract Rule:** When passing `images` to `kling-v4`, **omit `aspect_ratio`** (the gateway derives framing from the input image; our clients strip it automatically so you never hit HTTP 422).
-
-### Recipe 2: Subject + Voice Anchoring (`@image_1`, `@video_1`, `@voice_1`)
-- Kling v4 uses underscore citation tags (`@image_1`, `@video_1`, `@voice_1`) rather than unseparated indices:
-  > *"Keep the chef from `@image_1` plating pasta in a warm trattoria kitchen, matching the handheld push-in of `@video_1` and spoken cadence of `@voice_1`."*
-
-### Recipe 3: Flash-First Rapid Prototyping
-- Draft motion timing at `kling-v4-flash` 720p (**$0.0799/sec**, nearly half the cost of standard `kling-v4` 720p at `$0.15/sec`), then upgrade hero clips to `kling-v4` 1080p.
-
-## Live Gateway Contract & Practical Notes
-
-- **Gateway Base URL:** `https://api.beatapi.io`
-- **Create Task Endpoint:** `POST /v1/videos/tasks`
-- **Task Status Endpoint:** `GET /v1/tasks/{task_id}`
-- **Media Upload Endpoint:** `POST /v1/files` (raw binary body + exact `Content-Type` + explicit `Content-Length`)
-- **Default Live Model:** `kling-v4` (selectable live models: `kling-v4`, `kling-v4-flash`, `kling-3`)
-- Important contract rule: **do not send `aspect_ratio` when `images` is provided** on Kling v4 (aspect ratio is inherited from the input image; our clients handle this automatically).
-- Supports 3–30 second clips in 720p/1080p with native audio and up to 10 keyframes / 10 reference images + 5 videos + 3 voices (`@image_1`, `@video_1`, `@voice_1`).
-- Use `kling-v4-flash` for high-volume drafts at `$0.0799/sec` (720p).
+### 3. Controlled Start-to-End Transitions (`images[0]` → `images[1]`)
+Pass 2 HTTPS URLs in `images` (upload local assets via `POST /v1/files` first) to anchor both the opening composition and closing hero frame cleanly.
 
 ## Troubleshooting & HTTP Status Codes
 
 | HTTP Status | Meaning | How to Fix |
 | --- | --- | --- |
-| `401 Unauthorized` | Missing or invalid `BEATAPI_API_KEY` | Generate or rotate your Bearer key at [beatapi.io/dashboard/apikeys](https://beatapi.io/dashboard/apikeys). |
-| `402 Payment Required` | Insufficient USD balance for selected tier | Top up your BeatAPI balance; failed jobs are refunded automatically. |
-| `413 / 415` | Upload file exceeds size limit or unsupported MIME | Keep images/audio ≤ 50 MB and videos ≤ 100 MB; send raw bytes with exact `Content-Type` & `Content-Length`. |
-| `422 Unprocessable Entity` | Parameter outside live model contract | Do not send `aspect_ratio` alongside `images` on Kling v4; verify duration/resolution bounds. |
-| `429 Too Many Requests` | Short-term burst rate limit hit | Respect `Retry-After` and reuse the same `Idempotency-Key` when retrying safely. |
-| `status: "failed"` | Upstream render or safety check failed | Inspect `task.error.message`; BeatAPI automatically refunds failed tasks. |
-
-## Frequently Asked Questions (FAQ)
-
-### 1. Is Kling 5.0 / Kling 5 officially released yet?
-No. Kuaishou (Kling AI) has not launched a confirmed public `kling-5` API endpoint yet. Rather than shipping fake placeholders, this API starter kit runs today against BeatAPI’s live **`kling-v4`** production route and lets you switch on Day 0 via `BEATAPI_MODEL`.
-
-### 2. How much does it cost to run Kling 5 via BeatAPI?
-Live Kling v4 on BeatAPI: 720p $0.15/s ($1.20/8s) · 1080p $0.23/s ($1.84/8s); Flash 720p $0.0799/s ($0.64/8s). There is no monthly seat subscription—you only pay for succeeded output seconds.
-
-### 3. How do I switch models when a new Kling 5 model ID launches?
-Set `BEATAPI_MODEL=<new-model-id>` (or pass the `model` parameter directly in your API starter kit). Because BeatAPI normalizes `POST /v1/videos/tasks` and `GET /v1/tasks/{task_id}`, your integration keeps working without rewriting request or polling logic.
-
-### 4. Does this support reference images, videos, audio, and watermark-free output?
-Yes. Live `kling-v4` accepts up to **10 reference images**, **5 reference videos**, and **3 audio files** (@image_1, @video_1, @voice_1) with resolutions up to **1080p** and clean watermark-free MP4 output.
-
-### 5. Do I get charged if a generation fails or hits content moderation?
-No. BeatAPI automatically refunds 100% of the task charge when a job ends in `failed` or `canceled` status, and every `POST` request includes an `Idempotency-Key` to prevent duplicate billing on network retries.
-
-### 6. Do I need to install third-party SDKs to run the Python, Node.js, or TypeScript examples?
-No. The Python 3 scripts (`urllib.request`), Node.js 20+ scripts (native `fetch`), and strict TypeScript client all use zero external runtime packages, so you can clone the repo and integrate immediately.
+| `400 Bad Request` | Contract violation (e.g., `480p` without `draft: true`, or `prompt` with `draft_task_id`) | Follow the parameter rules above; `error.message` names the exact field. |
+| `401 Unauthorized` | Missing or invalid `BEATAPI_API_KEY` | Generate or rotate your key at [beatapi.io/dashboard/apikeys](https://beatapi.io/dashboard/apikeys). |
+| `402 Payment Required` | Insufficient USD balance | Top up your BeatAPI balance; failed jobs are refunded automatically. |
+| `409 Conflict` | `Idempotency-Key` reused with a different request body | Use a fresh UUID per distinct payload. |
+| `429 Too Many Requests` | Short-term burst rate limit hit | Respect `Retry-After` and reuse the same `Idempotency-Key`. |
+| `status: "failed"` | Upstream render or moderation failure | Inspect `task.error_code` and `task.error_message`; 100% automatically refunded. |
 
 ## Running Tests
 
 ```bash
+python3 -m py_compile python/__init__.py python/client.py examples/*.py tests/test_client.py
 python3 -m unittest discover -s tests -v
+node --check node/quickstart.mjs node/poll.mjs scripts/estimate-cost.mjs examples/webhook_handler.mjs
 node --test tests/test_estimator.mjs
 bash -n curl/examples.sh
 ```
 
-## Related BeatAPI Projects
+## Related BeatAPI Projects & Resources
 
-- **Kling 4.0 API Pricing Breakdown:** [beatapi.io/blog/kling-4-0-api-pricing](https://beatapi.io/blog/kling-4-0-api-pricing)
-- **Kling 4.0 Release Deep Dive:** [beatapi.io/blog/kling-4-release](https://beatapi.io/blog/kling-4-release)
-- **Live BeatAPI Model Page & Playground:** [beatapi.io/kling-v4-api](https://beatapi.io/kling-v4-api)
-- **Kling 4.0 Flash API:** [beatapi.io/kling-v4-flash-api](https://beatapi.io/kling-v4-flash-api)
-- **BeatAPI Model Directory:** [beatapi.io/models](https://beatapi.io/models)
-- **MCP Server (Claude / Cursor / Glama):** [BeatAPI/kling-5-mcp](https://github.com/BeatAPI/kling-5-mcp)
-- **ComfyUI Custom Nodes:** [BeatAPI/kling-5-comfyui](https://github.com/BeatAPI/kling-5-comfyui)
-- **n8n Community Node:** [BeatAPI/n8n-nodes-kling-5](https://github.com/BeatAPI/n8n-nodes-kling-5)
-- **BeatAPI CLI & Agent Skill:** [BeatAPI/beatapi-cli](https://github.com/BeatAPI/beatapi-cli) · [BeatAPI/beatapi-skill](https://github.com/BeatAPI/beatapi-skill)
+- **Kling 4.5 Preview Product Page & Playground:** [beatapi.io/kling-4.5-api](https://beatapi.io/kling-4.5-api) · [中文](https://beatapi.io/zh/kling-4.5-api) · [日本語](https://beatapi.io/ja/kling-4.5-api)
+- **What Is Kling 4.5 Preview? (Deep Dive):** [beatapi.io/blog/what-is-kling-4-5-preview](https://beatapi.io/blog/what-is-kling-4-5-preview)
+- **API Documentation:** [docs.beatapi.io/api-reference/video-api/kling-v4-5-preview](https://docs.beatapi.io/api-reference/video-api/kling-v4-5-preview) · [docs.beatapi.io](https://docs.beatapi.io)
+- **Live Pricing:** [beatapi.io/pricing](https://beatapi.io/pricing) · **Legacy Kling V4:** [beatapi.io/kling-v4-api](https://beatapi.io/kling-v4-api)
+- **MCP Server (Claude / Cursor / Glama):** [BeatAPI/kling-4-5-mcp](https://github.com/BeatAPI/kling-4-5-mcp)
+- **ComfyUI Custom Nodes:** [BeatAPI/kling-4-5-comfyui](https://github.com/BeatAPI/kling-4-5-comfyui)
+- **n8n Community Node:** [BeatAPI/n8n-nodes-kling-4-5](https://github.com/BeatAPI/n8n-nodes-kling-4-5)
 
 ## License
 

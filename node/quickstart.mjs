@@ -1,7 +1,8 @@
 import crypto from 'node:crypto';
 
 const BASE_URL = (process.env.BEATAPI_BASE_URL || 'https://api.beatapi.io').replace(/\/+$/, '');
-const MODEL = process.env.BEATAPI_MODEL || "kling-v4";
+const MODEL = process.env.BEATAPI_MODEL || 'kling-v4.5-preview';
+const DRAFT_MODE = process.env.BEATAPI_DRAFT === 'true';
 const API_KEY = process.env.BEATAPI_API_KEY;
 
 if (!API_KEY) {
@@ -11,10 +12,13 @@ if (!API_KEY) {
 
 const payload = {
   model: MODEL,
-  prompt: "Tracking shot of a peregrine falcon gliding over sunlit terracotta rooftops at golden hour, realistic wind foley.",
+  prompt:
+    'A tracking shot follows a red vintage tram through a rain-soaked city street at night, neon signs reflecting in puddles, cinematic shallow depth of field.',
   duration: 5,
-  resolution: "720p",
-  aspect_ratio: "16:9",
+  resolution: DRAFT_MODE ? '480p' : '1080p',
+  aspect_ratio: '16:9',
+  generate_audio: true,
+  ...(DRAFT_MODE ? { draft: true } : {}),
 };
 
 const createRes = await fetch(`${BASE_URL}/v1/videos/tasks`, {
@@ -43,5 +47,5 @@ while (true) {
     console.log(JSON.stringify(task, null, 2));
     break;
   }
-  await new Promise((r) => setTimeout(r, (task.poll_after_seconds || 6) * 1000));
+  await new Promise((r) => setTimeout(r, (task.poll_after_seconds || 8) * 1000));
 }
