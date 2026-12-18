@@ -9,6 +9,7 @@
 [![CI](https://github.com/BeatAPI/kling-4-5-api/actions/workflows/ci.yml/badge.svg)](https://github.com/BeatAPI/kling-4-5-api/actions/workflows/ci.yml)
 [![Powered by BeatAPI](https://img.shields.io/badge/Powered%20by-BeatAPI-1258ff?style=flat-square)](https://beatapi.io/kling-4.5-api)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-22c55e?style=flat-square)](https://github.com/BeatAPI/kling-4-5-api)
+[![Try on RapidAPI](https://img.shields.io/badge/Try%20on-RapidAPI-0055DA?style=flat-square)](https://rapidapi.com/kh844257437/api/kling-4-5-4-0-api-cinematic-ai-video-generator-1080p)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
 
 **[Kling 4.5 Preview API Page](https://beatapi.io/kling-4.5-api) ([中文](https://beatapi.io/zh/kling-4.5-api) · [日本語](https://beatapi.io/ja/kling-4.5-api)) · [Prompt Gallery](https://beatapi.io/kling-4-5-prompts) ([中文](https://beatapi.io/zh/kling-4-5-prompts)) · [Awesome Prompts](https://github.com/BeatAPI/awesome-kling-4-5-prompts) · [API Reference](https://docs.beatapi.io/api-reference/video-api/kling-v4-5-preview) · [What Is Kling 4.5 Preview?](https://beatapi.io/blog/what-is-kling-4-5-preview) · [MCP Server](https://github.com/BeatAPI/kling-4-5-mcp) · [ComfyUI Nodes](https://github.com/BeatAPI/kling-4-5-comfyui) · [n8n Node](https://github.com/BeatAPI/n8n-nodes-kling-4-5)**
@@ -203,6 +204,12 @@ bash -n curl/examples.sh
 - **MCP Server (Claude / Cursor / Glama):** [BeatAPI/kling-4-5-mcp](https://github.com/BeatAPI/kling-4-5-mcp)
 - **ComfyUI Custom Nodes:** [BeatAPI/kling-4-5-comfyui](https://github.com/BeatAPI/kling-4-5-comfyui)
 - **n8n Community Node:** [BeatAPI/n8n-nodes-kling-4-5](https://github.com/BeatAPI/n8n-nodes-kling-4-5)
+
+## Also Available On
+
+[![Try on RapidAPI](https://img.shields.io/badge/Try%20on-RapidAPI-0055DA?style=flat-square)](https://rapidapi.com/kh844257437/api/kling-4-5-4-0-api-cinematic-ai-video-generator-1080p)
+
+- **RapidAPI Hub:** [Kling 4.5 API on RapidAPI](https://rapidapi.com/kh844257437/api/kling-4-5-4-0-api-cinematic-ai-video-generator-1080p) — official BeatAPI access channel on RapidAPI Hub
 
 ## License
 
