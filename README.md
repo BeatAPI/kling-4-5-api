@@ -146,7 +146,7 @@ curl -sS "https://api.beatapi.io/v1/tasks/TASK_ID" \
 
 ## Kling 4.5 Preview Request Contract
 
-Official OpenAPI reference: [docs.beatapi.io/api-reference/video-api/kling-v4-5-preview](https://beatapi.io/docs/api-reference/video-api/kling-v4-5-preview)
+Official OpenAPI reference: [beatapi.io/docs/api-reference/video-api/kling-v4-5-preview](https://beatapi.io/docs/api-reference/video-api/kling-v4-5-preview)
 
 | Parameter | Type | Allowed Values / Range | Notes |
 | --- | --- | --- | --- |
@@ -199,7 +199,7 @@ bash -n curl/examples.sh
 - **Kling 4.5 Prompt Gallery:** [beatapi.io/kling-4-5-prompts](https://beatapi.io/kling-4-5-prompts) · [中文画廊](https://beatapi.io/zh/kling-4-5-prompts)
 - **Awesome Kling 4.5 Prompts (GitHub):** [BeatAPI/awesome-kling-4-5-prompts](https://github.com/BeatAPI/awesome-kling-4-5-prompts)
 - **What Is Kling 4.5 Preview? (Deep Dive):** [beatapi.io/blog/what-is-kling-4-5-preview](https://beatapi.io/blog/what-is-kling-4-5-preview)
-- **API Documentation:** [docs.beatapi.io/api-reference/video-api/kling-v4-5-preview](https://beatapi.io/docs/api-reference/video-api/kling-v4-5-preview) · [docs.beatapi.io](https://beatapi.io/docs)
+- **API Documentation:** [beatapi.io/docs/api-reference/video-api/kling-v4-5-preview](https://beatapi.io/docs/api-reference/video-api/kling-v4-5-preview) · [beatapi.io/docs](https://beatapi.io/docs)
 - **Live Pricing:** [beatapi.io/pricing](https://beatapi.io/pricing) · **Legacy Kling V4:** [beatapi.io/kling-v4-api](https://beatapi.io/kling-v4-api)
 - **MCP Server (Claude / Cursor / Glama):** [BeatAPI/kling-4-5-mcp](https://github.com/BeatAPI/kling-4-5-mcp)
 - **ComfyUI Custom Nodes:** [BeatAPI/kling-4-5-comfyui](https://github.com/BeatAPI/kling-4-5-comfyui)
