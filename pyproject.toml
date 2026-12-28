@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "beatapi-kling-4-5"
+version = "0.1.0"
+description = "Kling 4.5 API Python client via BeatAPI for AI video generation with one BEATAPI_API_KEY."
+readme = "PYPI_README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [{ name = "BeatAPI", email = "eric@beatapi.io" }]
+keywords = [
+    "beatapi",
+    "kling-4-5",
+    "kling-4-5-api",
+    "kling-api",
+    "video-generation",
+    "ai-video-api",
+    "text-to-video",
+    "python-client",
+    "api-wrapper",
+]
+
+[project.urls]
+Homepage = "https://beatapi.io/kling-4.5-api"
+Pricing = "https://beatapi.io/pricing"
+Documentation = "https://beatapi.io/docs/api-reference/video-api/kling-v4-5-preview"
+"Prompt Gallery" = "https://beatapi.io/kling-4-5-prompts"
+Repository = "https://github.com/BeatAPI/kling-4-5-api"
+Issues = "https://github.com/BeatAPI/kling-4-5-api/issues"
+
+[project.scripts]
+beatapi-kling-4-5 = "beatapi_kling_4_5.cli:main"
+
+[tool.setuptools]
+packages = ["beatapi_kling_4_5"]
+package-dir = { beatapi_kling_4_5 = "python" }
