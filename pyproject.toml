@@ -5,22 +5,12 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "beatapi-kling-4-5"
 version = "0.1.0"
-description = "Kling 4.5 API Python client via BeatAPI for AI video generation with one BEATAPI_API_KEY."
+description = "Kling 4.5 API Python client and CLI for video generation, draft rendering and task polling."
 readme = "PYPI_README.md"
 license = "MIT"
 requires-python = ">=3.10"
 authors = [{ name = "BeatAPI", email = "eric@beatapi.io" }]
-keywords = [
-    "beatapi",
-    "kling-4-5",
-    "kling-4-5-api",
-    "kling-api",
-    "video-generation",
-    "ai-video-api",
-    "text-to-video",
-    "python-client",
-    "api-wrapper",
-]
+keywords = ["kling-4-5", "kling-4-5-api", "kuaishou", "text-to-video", "image-to-video", "python-client"]
 
 [project.urls]
 Homepage = "https://beatapi.io/kling-4.5-api"

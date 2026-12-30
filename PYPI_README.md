@@ -1,8 +1,10 @@
-# beatapi-kling-4-5
+# Kling 4.5 API Python Client
 
-Python client for the [Kling 4.5 API](https://beatapi.io/kling-4.5-api) on BeatAPI. Submit video generation jobs and fetch outputs from Python using your `BEATAPI_API_KEY`.
+Kling 4.5 is Kuaishou's video generation model for 4–45 second clips with synchronized stereo audio and first- and last-frame control.
 
-Review supported fields and response shapes in the [Kling 4.5 API Documentation](https://beatapi.io/docs/api-reference/video-api/kling-v4-5-preview), explore sample prompts in the [Kling 4.5 Prompt Gallery](https://beatapi.io/kling-4-5-prompts), and confirm pay-as-you-go rates on [BeatAPI Pricing](https://beatapi.io/pricing).
+The Python client and CLI submit video tasks and poll for results using `BEATAPI_API_KEY`.
+
+[Kling 4.5 API](https://beatapi.io/kling-4.5-api) · [Kling 4.5 video examples and prompts](https://beatapi.io/kling-4-5-prompts) · [API pricing](https://beatapi.io/pricing) · [Kling 4.5 API reference](https://beatapi.io/docs/api-reference/video-api/kling-v4-5-preview)
 
 ## Installation
 
@@ -40,11 +42,14 @@ beatapi-kling-4-5 --wait '{"prompt":"Waves crash against a basalt cliff at dusk.
 
 480p drafts cost $0.049/s and 1080p renders $0.1576/s.
 
-## Resources
+[Report a client issue](https://github.com/BeatAPI/kling-4-5-api/issues)
 
-- **Model Page**: [Kling 4.5 API](https://beatapi.io/kling-4.5-api)
-- **Pricing**: [BeatAPI Pricing](https://beatapi.io/pricing)
-- **API Reference**: [Kling 4.5 API Documentation](https://beatapi.io/docs/api-reference/video-api/kling-v4-5-preview)
-- **Prompt Examples**: [Kling 4.5 Prompt Gallery](https://beatapi.io/kling-4-5-prompts)
-- **Repository**: [BeatAPI/kling-4-5-api on GitHub](https://github.com/BeatAPI/kling-4-5-api)
-- **Issues**: [BeatAPI/kling-4-5-api issues](https://github.com/BeatAPI/kling-4-5-api/issues)
+## Companion repositories
+
+| Repository | Use case |
+| --- | --- |
+| [kling-4-5-api](https://github.com/BeatAPI/kling-4-5-api) | Python client and API examples |
+| [kling-4-5-mcp](https://github.com/BeatAPI/kling-4-5-mcp) | MCP tools for AI assistants |
+| [n8n-nodes-kling-4-5](https://github.com/BeatAPI/n8n-nodes-kling-4-5) | n8n workflow automation |
+| [kling-4-5-comfyui](https://github.com/BeatAPI/kling-4-5-comfyui) | ComfyUI nodes and workflows |
+| [awesome-kling-4-5-prompts](https://github.com/BeatAPI/awesome-kling-4-5-prompts) | Prompts and credited video examples |
