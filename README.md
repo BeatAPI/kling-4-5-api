@@ -10,7 +10,6 @@
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-22c55e?style=flat-square)](https://github.com/BeatAPI/kling-4-5-api)
 [![Try on RapidAPI](https://img.shields.io/badge/Try%20on-RapidAPI-0055DA?style=flat-square)](https://rapidapi.com/kh844257437/api/kling-4-5-4-0-api-cinematic-ai-video-generator-1080p)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
-[![Try on RapidAPI](https://img.shields.io/badge/Try%20on-RapidAPI-0055DA?style=flat-square)](https://rapidapi.com/kh844257437/api/kling-4-5-4-0-api-cinematic-ai-video-generator-1080p)
 
 Kling 4.5 is Kuaishou's video generation model for 4–45 second clips with synchronized stereo audio and first- and last-frame control.
 
